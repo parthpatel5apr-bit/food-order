@@ -1,0 +1,72 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #4a0404; /* The deep maroon from your UI */
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Container for switching sections */
+.main-content-area {
+    width: 100%;
+    flex-grow: 1;
+    position: relative;
+    /* This ensures a smooth entrance when you switch tabs */
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Smooth Fade and Slide Animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Category Box Hover States */
+.category-boxes {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* This class should be used in Hero.jsx for the active selection */
+.cat-box-active {
+    background-color: #41551a !important; /* Dark green from your 'Burger' box */
+    border: 2px solid #b38b00 !important; /* Gold border */
+    transform: scale(1.05);
+}
+
+/* Transitions for images to prevent flickering */
+.main-food-img {
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+/* Responsive fix for the hero layout */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 120px;
+    }
+    
+    .hero-right {
+        margin-top: 50px;
+    }
+}

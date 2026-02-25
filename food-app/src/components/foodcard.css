@@ -1,0 +1,29 @@
+.food-card {
+  width: 120px;
+  padding: 15px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.food-card img {
+  width: 50px;
+  margin-bottom: 10px;
+}
+
+.green {
+  background: #dff4d8;
+}
+
+.pink {
+  background: #ffe3ea;
+}
+
+.beige {
+  background: #ffe9d6;
+}
+
+.food-card span {
+  color: #ff3c00;
+  font-weight: 600;
+}

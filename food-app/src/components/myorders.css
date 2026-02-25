@@ -1,0 +1,93 @@
+.orders-container {
+  padding: 40px 10%;
+  color: white;
+  min-height: 80vh;
+}
+
+.orders-title {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.orders-title span {
+  color: #ffcc00; /* Matching the yellow accent in your logo */
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-item-card {
+  background: #1a1a1a; /* Dark background from your shop cards */
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #333;
+  transition: transform 0.3s ease;
+}
+
+.order-item-card:hover {
+  transform: scale(1.01);
+  border-color: #ff4d4d; /* Red highlight on hover */
+}
+
+.order-img img {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.order-info {
+  flex-grow: 1;
+}
+
+.order-info h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.order-id {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+.order-status {
+  text-align: right;
+}
+
+.price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ff4d4d;
+  margin-bottom: 5px;
+}
+
+.status-badge {
+  background: #ffcc00;
+  color: black;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.no-orders {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.browse-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+}

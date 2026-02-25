@@ -1,0 +1,143 @@
+/* Container for the whole Shops section */
+.shops-container {
+    padding: 120px 7% 60px; /* Space for the fixed navbar */
+    min-height: 100vh;
+    background-color: #4a0404; /* Matches your main UI background */
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page Title with Gold Span */
+.shops-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.shops-title span {
+    color: #f5a623; /* Your specific Gold/Yellow accent color */
+}
+
+/* Grid Layout for Shops */
+.shops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Individual Shop Card */
+.shop-card {
+    background: #2a0202; /* Slightly darker than main background for contrast */
+    border-radius: 25px; /* Rounded corners to match your UI buttons */
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.shop-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    border-color: #f5a623;
+}
+
+/* Image Section within Card */
+.shop-image {
+    position: relative;
+    height: 190px;
+    width: 100%;
+}
+
+.shop-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Star Rating Badge */
+.shop-rating {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: #f5a623;
+    color: #000;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Shop Details Section */
+.shop-details {
+    padding: 20px;
+}
+
+.shop-details h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.shop-details p {
+    color: #bbb;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* "View Menu" Button - Gold Style */
+.view-btn {
+    width: 100%;
+    background: transparent;
+    border: 2px solid #f5a623;
+    color: #f5a623;
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.view-btn:hover {
+    background: #f5a623;
+    color: #000000;
+}
+
+/* Animation for the whole page */
+.shops-container {
+    animation: fadeInPage 0.6s ease-out;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Back Button Styling */
+.back-btn {
+  background: linear-gradient(135deg, #ffcc00, #ff9900);
+  color: #800000;
+  border: none;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.back-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #ffd633, #ffb84d);
+}
