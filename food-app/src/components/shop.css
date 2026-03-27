@@ -1,14 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@300;400;700&display=swap');
+
+/* Global Reset */
+body {
+    margin: 0;
+    background-color: #050505; /* Deep Premium Black */
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
 /* Container for the whole Shops section */
 .shops-container {
-    padding: 120px 7% 60px; /* Space for the fixed navbar */
+    padding: 120px 7% 60px;
     min-height: 100vh;
-    background-color: #4a0404; /* Matches your main UI background */
-    color: #ffffff;
-    font-family: 'Poppins', sans-serif;
+    background-color: #050505; 
+    animation: fadeInPage 0.6s ease-out;
 }
 
 /* Page Title with Gold Span */
 .shops-title {
+    font-family: 'Poppins', sans-serif;
     font-size: 3rem;
     font-weight: 800;
     margin-bottom: 40px;
@@ -16,10 +26,10 @@
 }
 
 .shops-title span {
-    color: #f5a623; /* Your specific Gold/Yellow accent color */
+    color: #f5a623; /* Gold/Yellow accent */
 }
 
-/* Grid Layout for Shops */
+/* Grid Layout */
 .shops-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -28,8 +38,8 @@
 
 /* Individual Shop Card */
 .shop-card {
-    background: #2a0202; /* Slightly darker than main background for contrast */
-    border-radius: 25px; /* Rounded corners to match your UI buttons */
+    background: #111111; /* Slightly lighter black for contrast */
+    border-radius: 25px;
     overflow: hidden;
     transition: all 0.4s ease;
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -38,11 +48,10 @@
 
 .shop-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 15px 30px rgba(245, 166, 35, 0.2);
     border-color: #f5a623;
 }
 
-/* Image Section within Card */
 .shop-image {
     position: relative;
     height: 190px;
@@ -55,7 +64,6 @@
     object-fit: cover;
 }
 
-/* Star Rating Badge */
 .shop-rating {
     position: absolute;
     bottom: 15px;
@@ -66,27 +74,25 @@
     border-radius: 20px;
     font-weight: 700;
     font-size: 0.85rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
-/* Shop Details Section */
 .shop-details {
     padding: 20px;
 }
 
 .shop-details h3 {
+    font-family: 'Poppins', sans-serif;
     font-size: 1.4rem;
     margin-bottom: 8px;
-    color: #ffffff;
 }
 
 .shop-details p {
-    color: #bbb;
+    color: #888;
     font-size: 0.9rem;
     margin-bottom: 20px;
 }
 
-/* "View Menu" Button - Gold Style */
+/* Gold Style Button */
 .view-btn {
     width: 100%;
     background: transparent;
@@ -98,46 +104,108 @@
     cursor: pointer;
     transition: all 0.3s ease;
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
 .view-btn:hover {
     background: #f5a623;
-    color: #000000;
+    color: #000;
 }
 
-/* Animation for the whole page */
-.shops-container {
-    animation: fadeInPage 0.6s ease-out;
+/* Back Button Styling */
+.back-btn {
+    background: linear-gradient(135deg, #f5a623, #ffcc00);
+    color: #000;
+    border: none;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-bottom: 25px;
 }
 
 @keyframes fadeInPage {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-/* Back Button Styling */
-.back-btn {
-  background: linear-gradient(135deg, #ffcc00, #ff9900);
-  color: #800000;
-  border: none;
-  padding: 12px 22px;
-  font-size: 16px;
-  font-weight: 600;
-  border-radius: 30px;
-  cursor: pointer;
-  margin-bottom: 25px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+/* Modal Overlay Background */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Dark dimming effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
 }
 
-.back-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
-  background: linear-gradient(135deg, #ffd633, #ffb84d);
+/* Attractive Modal Box */
+.modal-content {
+    background: #1a0202; /* Matches your card background */
+    padding: 40px;
+    border-radius: 25px;
+    border: 2px solid #f5a623;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 0 30px rgba(245, 166, 35, 0.3);
+    animation: modalPop 0.3s ease-out;
+}
+
+.modal-title {
+    font-family: 'Poppins', sans-serif;
+    color: #f5a623;
+    margin-bottom: 15px;
+}
+
+.modal-text {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.modal-text span {
+    font-weight: 800;
+    color: #f5a623;
+}
+
+/* Action Buttons */
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.confirm-btn {
+    background: #f5a623;
+    color: #000;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cancel-btn {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.confirm-btn:hover { transform: scale(1.05); }
+.cancel-btn:hover { background: rgba(255,255,255,0.1); }
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
 }

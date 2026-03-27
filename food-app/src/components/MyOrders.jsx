@@ -1,99 +1,176 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const savedOrders = JSON.parse(localStorage.getItem("orders")) || [];
-    setOrders(savedOrders);
-  }, []);
+  // ✅ GET USER ID SAFELY
+  const getUserId = () => {
+    try {
+      const storedUser = localStorage.getItem("user");
+      const parsedUser = storedUser ? JSON.parse(storedUser) : null;
 
-  const updateQuantity = (index, delta) => {
-    const updatedOrders = [...orders];
-    const currentQty = updatedOrders[index].quantity || 1;
-    const newQty = currentQty + delta;
-
-    if (newQty > 0) {
-      updatedOrders[index].quantity = newQty;
-      setOrders(updatedOrders);
-      localStorage.setItem("orders", JSON.stringify(updatedOrders));
-    } else {
-      removeOrder(index);
+      return (
+        parsedUser?._id ||
+        parsedUser?.id ||
+        localStorage.getItem("guestId") ||
+        null
+      );
+    } catch (error) {
+      console.error("User parse error:", error);
+      return null;
     }
   };
 
-  const removeOrder = (indexToRemove) => {
-    const updatedOrders = orders.filter((_, index) => index !== indexToRemove);
-    setOrders(updatedOrders);
-    localStorage.setItem("orders", JSON.stringify(updatedOrders));
-  };
+  const userId = getUserId();
+
+  // ✅ FETCH ORDERS
+  useEffect(() => {
+    if (!userId) {
+      setLoading(false);
+      return;
+    }
+
+    const fetchOrders = async () => {
+      try {
+        console.log("Fetching orders for:", userId);
+
+        const res = await axios.get(
+          `http://localhost:5000/api/orders/user/${userId}`
+        );
+
+        console.log("Orders received:", res.data);
+
+        setOrders(Array.isArray(res.data) ? res.data : []);
+      } catch (err) {
+        console.error("Fetch error:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOrders();
+  }, [userId]);
+
+  // ✅ LOADING
+  if (loading) {
+    return (
+      <div style={{ textAlign: "center", padding: "50px", color: "white" }}>
+        Loading...
+      </div>
+    );
+  }
+
+  // ❌ NO USER
+  if (!userId) {
+    return (
+      <div style={{ textAlign: "center", padding: "50px", color: "white" }}>
+        Please login to view your orders.
+      </div>
+    );
+  }
 
   return (
-    <div style={styles.page}>
-      <div style={styles.container}>
-        <header style={styles.header}>
-          <h1 style={styles.title}>My Orders</h1>
-          <div style={styles.countBadge}>{orders.length} Items</div>
-        </header>
+    <div
+      style={{
+        padding: "40px",
+        background: "#0f1011",
+        minHeight: "100vh",
+        color: "white",
+      }}
+    >
+      <h2 style={{ textAlign: "center", color: "#ff4d4d" }}>
+        My Orders
+      </h2>
 
-        {orders.length === 0 ? (
-          <div style={styles.empty}>Your cart is lonely. Let's add some food!</div>
-        ) : (
-          <div style={styles.list}>
-            {orders.map((item, index) => (
-              <div key={index} style={styles.card}>
-                <div style={styles.imgWrapper}>
-                  <img 
-                    src={item.img} 
-                    alt={item.name} 
-                    style={styles.img} 
-                    onError={(e) => e.target.src = "https://via.placeholder.com/150?text=Food"}
-                  />
-                </div>
-                
-                <div style={styles.info}>
-                  <h3 style={styles.name}>{item.name}</h3>
-                  <p style={styles.desc}>{item.desc}</p>
-                  <p style={styles.price}>{item.price}</p>
-                </div>
+      {/* ❌ NO ORDERS */}
+      {orders.length === 0 ? (
+        <p style={{ textAlign: "center" }}>
+          No orders found.
+        </p>
+      ) : (
+        <div style={{ maxWidth: "800px", margin: "0 auto" }}>
+          {orders.map((order) => (
+            <div
+              key={order._id}
+              style={{
+                background: "#1a1a1a",
+                padding: "20px",
+                borderRadius: "10px",
+                marginBottom: "20px",
+                border: "1px solid #333",
+              }}
+            >
+              {/* HEADER */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: "10px",
+                }}
+              >
+                <span>
+                  Order ID: {order._id?.slice(-6).toUpperCase()}
+                </span>
 
-                <div style={styles.actions}>
-                  <div style={styles.qtyControls}>
-                    <button onClick={() => updateQuantity(index, -1)} style={styles.qtyBtn}>-</button>
-                    <span style={styles.qtyVal}>{item.quantity || 1}</span>
-                    <button onClick={() => updateQuantity(index, 1)} style={styles.qtyBtn}>+</button>
-                  </div>
-                  <button onClick={() => removeOrder(index)} style={styles.removeBtn}>REMOVE</button>
-                </div>
+                {/* STATUS */}
+                <span
+                  style={{
+                    fontWeight: "bold",
+                    color: getStatusColor(order.status),
+                  }}
+                >
+                  {order.status || "Placed"}
+                </span>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+
+              <hr />
+
+              {/* ITEMS */}
+              {(order.items || []).map((item, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    margin: "5px 0",
+                    color: "#ccc",
+                  }}
+                >
+                  <span>
+                    {item.name} x {item.quantity}
+                  </span>
+                  <span>
+                    ₹{(item.price || 0) * (item.quantity || 0)}
+                  </span>
+                </div>
+              ))}
+
+              {/* TOTAL */}
+              <div style={{ marginTop: "10px", textAlign: "right" }}>
+                <strong>Total: ₹{order.totalAmount || 0}</strong>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
 
-const styles = {
-  page: { backgroundColor: "#0f0f0f", minHeight: "100vh", padding: "40px 20px", color: "white", fontFamily: "sans-serif" },
-  container: { maxWidth: "800px", margin: "0 auto" },
-  header: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px" },
-  title: { fontSize: "2rem", color: "#ff4d4d", margin: 0 },
-  countBadge: { background: "#222", padding: "5px 15px", borderRadius: "20px", fontSize: "0.9rem", border: "1px solid #333" },
-  list: { display: "flex", flexDirection: "column", gap: "15px" },
-  card: { display: "flex", backgroundColor: "#1a1a1a", borderRadius: "12px", padding: "15px", alignItems: "center", border: "1px solid #2a2a2a" },
-  imgWrapper: { width: "100px", height: "100px", borderRadius: "8px", overflow: "hidden", marginRight: "20px", flexShrink: 0 },
-  img: { width: "100%", height: "100%", objectFit: "cover" },
-  info: { flex: 1 },
-  name: { margin: "0 0 5px 0", fontSize: "1.2rem" },
-  desc: { color: "#888", fontSize: "0.85rem", margin: "0 0 10px 0" },
-  price: { color: "#ff4d4d", fontWeight: "bold", fontSize: "1.1rem" },
-  actions: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "12px" },
-  qtyControls: { display: "flex", alignItems: "center", background: "#000", borderRadius: "6px", border: "1px solid #333" },
-  qtyBtn: { background: "none", border: "none", color: "white", padding: "5px 12px", cursor: "pointer", fontSize: "1.1rem" },
-  qtyVal: { padding: "0 5px", minWidth: "20px", textAlign: "center", fontWeight: "bold" },
-  removeBtn: { background: "none", border: "none", color: "#ff4d4d", cursor: "pointer", fontSize: "0.75rem", fontWeight: "bold", letterSpacing: "1px" },
-  empty: { textAlign: "center", marginTop: "100px", color: "#555", fontSize: "1.2rem" }
+// ✅ STATUS COLOR FUNCTION (clean & reusable)
+const getStatusColor = (status) => {
+  switch (status) {
+    case "Delivered":
+      return "lightgreen";
+    case "Preparing":
+      return "orange";
+    case "Out for Delivery":
+      return "skyblue";
+    default:
+      return "#ff4d4d";
+  }
 };
 
 export default MyOrders;

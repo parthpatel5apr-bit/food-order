@@ -1,0 +1,76 @@
+/* ===== FOOTER MAIN ===== */
+.footer {
+  background: linear-gradient(135deg, #1f1f1f, #2c2f33);
+  color: #dcdcdc;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== TOP RED BAR ===== */
+.footer-top {
+  height: 45px;
+  background: #8b0000;
+}
+
+/* ===== CONTENT SECTION ===== */
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px 8%;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* ===== COLUMN ===== */
+.footer-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* ===== LOGO TITLE ===== */
+.footer-col h2 {
+  color: #ff7a3d;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+/* ===== COLUMN HEADINGS ===== */
+.footer-col h3 {
+  color: #ff7a3d;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* ===== PARAGRAPH TEXT ===== */
+.footer-col p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+/* ===== QUICK LINKS ===== */
+.footer-link {
+  display: block;
+  margin: 10px 0;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ff7a3d;
+  transform: translateX(5px);
+}
+
+/* ===== CONTACT ICON SPACING ===== */
+.footer-col p span {
+  margin-right: 10px;
+}
+
+/* ===== BOTTOM SECTION ===== */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #aaa;
+}

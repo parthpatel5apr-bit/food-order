@@ -1,5 +1,7 @@
+// Hero.jsx
 import React, { useState } from "react";
 import "./hero.css";
+import Footer from "./Footer";   // 👈 Import Footer
 
 const FOOD_ITEMS = [
   {
@@ -29,7 +31,6 @@ const FOOD_ITEMS = [
     image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
     icon: "🥗"
   },
-  
   {
     id: 5,
     name: "Pasta",
@@ -39,7 +40,6 @@ const FOOD_ITEMS = [
     image: "https://images.unsplash.com/photo-1525755662778-989d0524087e?w=800",
     icon: "🍝"
   },
-  
   {
     id: 7,
     name: "Sandwich",
@@ -60,8 +60,8 @@ const FOOD_ITEMS = [
   }
 ];
 
-const Home = () => {
-  const [selectedFood, setSelectedFood] = useState(FOOD_ITEMS[2]); // default Salad
+const Hero = ({ setTab }) => {
+  const [selectedFood, setSelectedFood] = useState(FOOD_ITEMS[2]);
 
   return (
     <div className="home-container">
@@ -79,14 +79,22 @@ const Home = () => {
             and unforgettable flavors.
           </p>
 
-          <button className="primary-btn">Order Now</button>
+          {/* Go To Shop Dashboard */}
+          <button
+            className="primary-btn"
+            onClick={() => setTab("shop-dashboard")}
+          >
+            Go To Shop
+          </button>
 
-          {/* MORE FOOD OPTIONS GRID */}
+          {/* FOOD OPTIONS */}
           <div className="category-boxes">
             {FOOD_ITEMS.map((food) => (
               <div
                 key={food.id}
-                className={`cat-box ${selectedFood.id === food.id ? "active" : ""}`}
+                className={`cat-box ${
+                  selectedFood.id === food.id ? "active" : ""
+                }`}
                 onMouseEnter={() => setSelectedFood(food)}
               >
                 <div className="food-icon">{food.icon}</div>
@@ -112,15 +120,18 @@ const Home = () => {
         <h2>Why Choose Us</h2>
         <div className="why-cards">
           <div className="why-card">
-            🚀 <h3>Fast Delivery</h3>
+            🚀
+            <h3>Fast Delivery</h3>
             <p>Hot & fresh meals delivered quickly.</p>
           </div>
           <div className="why-card">
-            🥗 <h3>Fresh Ingredients</h3>
+            🥗
+            <h3>Fresh Ingredients</h3>
             <p>Premium quality ingredients everyday.</p>
           </div>
           <div className="why-card">
-            💳 <h3>Secure Payment</h3>
+            💳
+            <h3>Secure Payment</h3>
             <p>Safe and trusted online payments.</p>
           </div>
         </div>
@@ -164,8 +175,11 @@ const Home = () => {
         </div>
       </section>
 
+      {/* FOOTER ADDED AT BOTTOM */}
+      <Footer setTab={setTab} />
+
     </div>
   );
 };
 
-export default Home;
+export default Hero;

@@ -1,93 +1,72 @@
-.orders-container {
-  padding: 40px 10%;
+.my-orders-container {
+  padding: 40px 20px;
+  background: #0f1011;
+  min-height: 100vh;
   color: white;
-  min-height: 80vh;
+  font-family: 'Poppins', sans-serif;
 }
 
 .orders-title {
-  font-size: 2.5rem;
-  margin-bottom: 30px;
-}
-
-.orders-title span {
-  color: #ffcc00; /* Matching the yellow accent in your logo */
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.2rem;
+  background: linear-gradient(to right, #ff4d4d, #f9cb28);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .orders-list {
+  max-width: 800px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.order-item-card {
-  background: #1a1a1a; /* Dark background from your shop cards */
-  display: flex;
-  align-items: center;
+.order-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
   padding: 20px;
-  border-radius: 15px;
-  border: 1px solid #333;
-  transition: transform 0.3s ease;
+  backdrop-filter: blur(10px);
 }
 
-.order-item-card:hover {
-  transform: scale(1.01);
-  border-color: #ff4d4d; /* Red highlight on hover */
-}
-
-.order-img img {
-  width: 100px;
-  height: 100px;
-  border-radius: 12px;
-  object-fit: cover;
-  margin-right: 20px;
-}
-
-.order-info {
-  flex-grow: 1;
-}
-
-.order-info h3 {
-  margin: 0;
-  font-size: 1.4rem;
-}
-
-.order-id {
-  color: #888;
-  font-size: 0.9rem;
-  margin: 5px 0;
-}
-
-.order-status {
-  text-align: right;
-}
-
-.price {
-  font-size: 1.3rem;
-  font-weight: bold;
-  color: #ff4d4d;
-  margin-bottom: 5px;
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
 }
 
 .status-badge {
-  background: #ffcc00;
-  color: black;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.8rem;
-  font-weight: bold;
+  font-weight: 600;
+  background: rgba(255, 77, 77, 0.2);
+  color: #ff4d4d;
 }
 
-.no-orders {
-  text-align: center;
-  margin-top: 100px;
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #ccc;
 }
 
-.browse-btn {
-  background: #ff4d4d;
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 8px;
-  cursor: pointer;
+.order-footer {
   margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ff4d4d;
 }

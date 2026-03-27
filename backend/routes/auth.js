@@ -1,9 +1,9 @@
+//routes/auth.js
 import express from "express";
 import bcrypt from "bcryptjs";
 import User from "../models/user.js";
 
 const router = express.Router();
-
 
 // ================= REGISTER =================
 router.post("/register", async (req, res) => {
@@ -21,22 +21,23 @@ router.post("/register", async (req, res) => {
       name,
       email,
       password: hashedPassword,
+      role: "user"
     });
 
-    res.status(201).json({
-      message: "Registration successful",
+    res.json({
+      message: "Registered",
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
-      },
+        role: user.role
+      }
     });
 
-  } catch (error) {
+  } catch (err) {
     res.status(500).json({ message: "Server error" });
   }
 });
-
 
 // ================= LOGIN =================
 router.post("/login", async (req, res) => {
@@ -54,15 +55,16 @@ router.post("/login", async (req, res) => {
     }
 
     res.json({
-      message: "Login successful",
+      message: "Login success",
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
-      },
+        role: user.role
+      }
     });
 
-  } catch (error) {
+  } catch (err) {
     res.status(500).json({ message: "Server error" });
   }
 });

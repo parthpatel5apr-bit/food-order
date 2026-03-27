@@ -1,68 +1,104 @@
+//App.jsx
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
+import { MenuProvider } from "./context/MenuContext";
+
+// Components
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Menu from "./components/menu";
 import Shops from "./components/shop";
 import CartPage from "./components/CartPage";
+import MyOrders from "./components/MyOrders";
+import About from "./components/About";
+import Contact from "./components/contact";
+
+// Pages
 import Login from "./pages/login";
 import Register from "./pages/register";
-import MyOrders from "./components/MyOrders";
+import AdminDashboard from "./pages/Admindash"; 
+import DeliveryDashboard from "./pages/DeliveryDash";
 import "./App.css";
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [showRegister, setShowRegister] = useState(false);
-  const [activeTab, setActiveTab] = useState("home");
+  const cartItems = useSelector((state) => state.cart.cartItems);
+  const [activePage, setActivePage] = useState("login");
+  const [user, setUser] = useState(null);
 
-  const cartItems = useSelector((state) => state.cart?.cartItems || []);
-  // Checks if user is already logged in when the page refreshes
-  useEffect(() => {
-    const user = localStorage.getItem("user");
-    if (user) {
-      setIsAuthenticated(true);
+  // Synchronize user and activePage on login
+  const handleSetUser = (userData) => {
+    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData));
+    
+    const role = userData.role?.toLowerCase().trim();
+    if (role === "admin") {
+      setActivePage("admin-dashboard");
+    } else if (role === "delivery") {
+      setActivePage("delivery-dashboard");
     } else {
-      setIsAuthenticated(false);
+      setActivePage("home");
+    }
+  };
+
+  // Check localStorage on refresh
+  useEffect(() => {
+    const savedUser = localStorage.getItem("user");
+    if (savedUser) {
+      const parsedUser = JSON.parse(savedUser);
+      setUser(parsedUser);
+
+      const role = parsedUser.role?.toLowerCase().trim();
+      if (role === "admin") setActivePage("admin-dashboard");
+      else if (role === "delivery") setActivePage("delivery-dashboard");
+      else setActivePage("home");
     }
   }, []);
 
-  const handleLogout = () => {
+  const logout = () => {
     localStorage.removeItem("user");
-    setIsAuthenticated(false);
+    setUser(null);
+    setActivePage("login");
   };
 
-  // 🔐 This block stops the website from showing if not logged in
-  if (!isAuthenticated) {
-    return showRegister ? (
-      <Register
-        setIsAuthenticated={setIsAuthenticated}
-        goToLogin={() => setShowRegister(false)}
-      />
-    ) : (
-      <Login
-        setIsAuthenticated={setIsAuthenticated}
-        goToRegister={() => setShowRegister(true)}
-      />
+  const renderView = () => {
+    // 1. Auth Logic: If no user, show Login/Register
+    if (!user) {
+      if (activePage === "register") return <Register goToLogin={() => setActivePage("login")} />;
+      return <Login setUser={handleSetUser} setTab={setActivePage} goToRegister={() => setActivePage("register")} />;
+    }
+
+    // 2. Role-Based Logic: Normalize role from DB
+    const role = user.role?.toLowerCase().trim();
+
+    if (role === "admin") {
+      return <AdminDashboard setUser={setUser} setTab={setActivePage} />;
+    }
+
+    if (role === "delivery") {
+      return <DeliveryDashboard setUser={setUser} setTab={setActivePage} />;
+    }
+
+    // 3. Customer View: Standard Layout with Navbar
+    return (
+      <div className="app-wrapper">
+        <Navbar setTab={setActivePage} cartCount={cartItems.length} onLogout={logout} />
+        <main style={{ minHeight: "100vh" }}>
+          {activePage === "home" && <Hero setTab={setActivePage} />}
+          {activePage === "menu" && <Menu />}
+          {activePage === "shop" && <Shops setTab={setActivePage} />}
+          {activePage === "cart" && <CartPage setTab={setActivePage} />}
+          {activePage === "orders" && <MyOrders />}
+          {activePage === "about" && <About />}
+          {activePage === "contact" && <Contact />}
+        </main>
+      </div>
     );
-  }
+  };
 
-  // 🍔 This only shows AFTER successful login
   return (
-    <div className="app-wrapper">
-      <Navbar
-        setTab={setActiveTab}
-        cartCount={cartItems.length}
-        onLogout={handleLogout}
-      />
-
-      <main>
-        {activeTab === "home" && <Hero />}
-        {activeTab === "menu" && <Menu />}
-        {activeTab === "shop" && <Shops setTab={setActiveTab} />}
-        {activeTab === "cart" && <CartPage />}
-         {activeTab === "orders" && <MyOrders />}
-      </main>
-    </div>
+    <MenuProvider>
+      {renderView()}
+    </MenuProvider>
   );
 }
 

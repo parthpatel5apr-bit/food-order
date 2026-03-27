@@ -1,96 +1,52 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
-import "./register.css";
 
-const Register = ({ goToLogin }) => {
+export default function Register({ goToLogin }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    password: ""
+    password: "",
+    role: "user" // Default role
   });
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (!form.name || !form.email || !form.password) {
-      toast.error("Please fill all fields");
-      return;
-    }
-
     try {
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        form
-      );
-
-      toast.success("Registration Successful 🎉");
-
-      // Clear form
-      setForm({ name: "", email: "", password: "" });
-
-      // Redirect to Login after 1.5 sec
-      setTimeout(() => {
-        goToLogin();
-      }, 1500);
-
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message || "Server not responding"
-      );
+      // Sending role as part of the body to match your dropdown in image
+      await axios.post("http://localhost:5000/api/auth/register", form);
+      toast.success("Registration successful! Please login.");
+      goToLogin();
+    } catch (err) {
+      // Handling the 'User already exists' error shown in your console
+      const errorMsg = err.response?.data?.message || "Registration failed";
+      toast.error(errorMsg);
+      console.error("Registration Error:", err.response?.data);
     }
   };
 
   return (
     <div className="auth-container">
-      <div className="auth-box">
-        <h2>Create Account 🚀</h2>
-        <p>Join Foodies today</p>
+      <h2>Register</h2>
+      <form onSubmit={handleSubmit}>
+        <input type="text" name="name" placeholder="Name" onChange={handleChange} required />
+        <input type="email" name="email" placeholder="Email" onChange={handleChange} required />
+        <input type="password" name="password" placeholder="Password" onChange={handleChange} required />
+        
+        {/* Role Selector to avoid 400 Bad Request if role is missing */}
+        <select name="role" value={form.role} onChange={handleChange} className="auth-select">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+          <option value="delivery">Delivery</option>
+        </select>
 
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Full Name"
-            value={form.name}
-            onChange={handleChange}
-          />
-
-          <input
-            type="email"
-            name="email"
-            placeholder="Enter Email"
-            value={form.email}
-            onChange={handleChange}
-          />
-
-          <input
-            type="password"
-            name="password"
-            placeholder="Create Password"
-            value={form.password}
-            onChange={handleChange}
-          />
-
-          <button type="submit">Register</button>
-        </form>
-
-        <span>
-          Already have an account?{" "}
-          <button type="button" className="link-btn" onClick={goToLogin}>
-            Login
-          </button>
-        </span>
-      </div>
+        <button type="submit">Register</button>
+      </form>
+      <p>Already have account? <span className="link" onClick={goToLogin}>Login</span></p>
     </div>
   );
-};
-
-export default Register;
+}

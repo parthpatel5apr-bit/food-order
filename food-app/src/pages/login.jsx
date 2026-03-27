@@ -1,74 +1,112 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
-import "./Auth.css";
 
-export default function Login({ setIsAuthenticated, goToRegister }) {
+export default function Login({ setUser, goToRegister }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false); // ✅ missing earlier
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    if (!email || !password) {
+      return toast.error("Please fill all fields");
+    }
+
+    setLoading(true);
+
     try {
-      const response = await axios.post(
+      const res = await axios.post(
         "http://localhost:5000/api/auth/login",
-        { email, password }
+        {
+          email,
+          password,
+        }
       );
 
-      toast.success("Login Successful 🎉");
+      console.log("Login API response:", res.data);
 
-      localStorage.setItem("user", JSON.stringify(response.data.user));
+      const user = res.data?.user;
 
-      setIsAuthenticated(true);
+      // 🔥 FIX: convert id → _id
+      if (!user || !user.id) {
+        return toast.error("Invalid user data from server");
+      }
 
-    } catch (error) {
+      const fixedUser = {
+        ...user,
+        _id: user.id, // ✅ IMPORTANT FIX
+      };
+
+      console.log("Fixed user:", fixedUser);
+
+      // ✅ STORE USER
+      localStorage.setItem("user", JSON.stringify(fixedUser));
+
+      // ✅ OPTIONAL backup
+      localStorage.setItem("userId", fixedUser._id);
+
+      // ✅ UPDATE STATE
+      if (setUser) {
+        setUser(fixedUser);
+      }
+
+      toast.success("Login Successful");
+
+      // ✅ REDIRECT
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1000);
+
+    } catch (err) {
+      console.error("Login Error:", err.response?.data || err.message);
+
       toast.error(
-        error.response?.data?.message || "Invalid credentials"
+        err.response?.data?.message || "Login failed"
       );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="auth-wrapper">
+    <div className="auth-container">
       <div className="auth-card">
-        <h1>Foodies<span>.</span></h1>
-        <p>Fresh flavors are just a login away!</p>
+        <h2>Login</h2>
 
-        <form onSubmit={handleLogin} autoComplete="off">
-          <div className="input-group">
-            <label>Email Address</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
+        <form onSubmit={handleLogin}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-          <div className="input-group">
-            <label>Password</label>
-            <input
-              type="password"
-              placeholder="Enter password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-          <button type="submit" className="auth-btn">
-            Sign In
+          <button
+            type="submit"
+            className="auth-btn"
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
-        <div className="auth-footer">
-          <p>
-            Don't have an account?{" "}
-            <span onClick={goToRegister}>Register Now</span>
-          </p>
-        </div>
+        <p>
+          Don't have account?{" "}
+          <span className="auth-link" onClick={goToRegister}>
+            Register
+          </span>
+        </p>
       </div>
     </div>
   );
