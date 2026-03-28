@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+.reports-container {
+  padding: 30px;
+  background: #0f1011; 
+  min-height: 100vh;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Header Section with Gradient Fix */
+.reports-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: linear-gradient(to right, #ff4d4d, #f9cb28);
+  -webkit-background-clip: text; 
+  background-clip: text;         /* Standard property fix for VS Code error */
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 40px;
+}
+
+/* Statistics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.stat-card {
+  background: #1a1c1e !important; 
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 77, 77, 0.1);
+  border-color: rgba(255, 77, 77, 0.3);
+}
+
+.stat-card span {
+  font-size: 0.9rem;
+  color: #aaaaaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-card h3 {
+  font-size: 2.5rem;
+  margin: 15px 0;
+  font-weight: 700;
+  color: #ff4d4d; /* Main Red Accent */
+}
+
+.stat-trend {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.trend-up { color: #00c853; }
+.trend-down { color: #ff3d00; }
+
+/* Table Section */
+.recent-orders-section {
+  background: #1a1c1e;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.recent-orders-section h4 {
+  margin-bottom: 25px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  border-left: 4px solid #ff4d4d;
+  padding-left: 15px;
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.reports-table th {
+  padding: 15px;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #333;
+}
+
+.reports-table td {
+  padding: 18px 15px;
+  border-bottom: 1px solid #25282b;
+  font-size: 0.95rem;
+}
+
+.reports-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Dynamic Status Badges */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-placed { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; }
+.status-preparing { background: rgba(255, 193, 7, 0.1); color: #ffc107; }
+.status-out-for-delivery { background: rgba(33, 150, 243, 0.1); color: #2196f3; }
+.status-delivered { background: rgba(0, 200, 83, 0.1); color: #00c853; }
+.status-cancelled { background: rgba(255, 61, 0, 0.1); color: #ff3d00; }
+
+/* Loading State */
+.loading-box {
+  background: #1a1c1e;
+  padding: 50px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px dashed #333;
+}
+
+.loading-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ff4d4d;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}

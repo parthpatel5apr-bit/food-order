@@ -1,116 +1,134 @@
-/* menu.css */
+/* Import Attractive Modern Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
 .menu-container {
   padding: 60px 20px;
-  background: #0f1011; /* Deep dark background color */
+  background: #0f1011; 
   min-height: 100vh;
   color: #ffffff;
   font-family: 'Poppins', sans-serif;
 }
 
-.menu-title {
-  text-align: center;
-  font-size: 2.8rem;
-  margin-bottom: 50px;
-  background: linear-gradient(to right, #ff4d4d, #f9cb28);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 800;
-}
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* Card Styling */
 .food-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
+  background: #1a1c1e !important; 
   border-radius: 24px;
   overflow: hidden;
-  transition: all 0.3s ease;
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-}
-
-.food-card:hover {
-  transform: translateY(-10px);
-  border-color: rgba(255, 77, 77, 0.5);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
-.image-container {
-  width: 100%;
-  height: 220px;
-  overflow: hidden;
-}
-
-.food-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
 .food-card-content {
   padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
 }
 
 .food-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
   font-size: 1.4rem;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: #fff;
 }
 
-.food-card p {
-  color: #aaa;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  margin-bottom: 20px;
-  flex-grow: 1;
-}
-
-/* Modern Button & Footer Concept */
+/* Footer to force button BELOW price */
 .food-card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
+  display: flex !important;
+  flex-direction: column !important; 
+  align-items: flex-start !important;
+  gap: 15px !important;
+  margin-top: 15px;
 }
 
 .price-tag {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #ff4d4d;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.7rem !important;
+  font-weight: 800 !important;
+  color: #ff4d4d !important;
 }
 
+/* 🔥 ULTRA ATTRACTIVE RED BUTTON */
 .add-to-cart-btn {
-  background: linear-gradient(135deg, #ff4d4d 0%, #ff1a1a 100%);
-  color: white;
+  width: 100%;
+  background: linear-gradient(135deg, #ff2e2e, #ff0000, #b30000);
+  color: #fff;
   border: none;
-  padding: 10px 20px;
-  border-radius: 50px; /* Modern pill shape */
-  font-weight: 700;
+  padding: 16px;
+  border-radius: 18px;
   cursor: pointer;
+
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 12px;
+
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  box-shadow: 0 6px 25px rgba(255, 0, 0, 0.4);
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 77, 77, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ Shine Effect */
+.add-to-cart-btn::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.4),
+    transparent
+  );
+  top: 0;
+  left: -150%;
+  transition: 0.5s;
+}
+
+/* 🚀 Hover Animation */
+.add-to-cart-btn:hover::before {
+  left: 100%;
 }
 
 .add-to-cart-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 25px rgba(255, 77, 77, 0.5);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 35px rgba(255, 0, 0, 0.7);
 }
 
+/* 🔻 Click Effect */
+.add-to-cart-btn:active {
+  transform: scale(0.95);
+}
+
+/* 🛒 Icon Styling */
+.trolley-wrapper {
+  background: rgba(255, 255, 255, 0.25);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  backdrop-filter: blur(6px);
+}
+
+.trolley-wrapper svg {
+  color: white;
+  font-size: 18px;
+}
+
+/* ✍️ Button Text Styling */
 .add-to-cart-btn span {
-  font-size: 1.2rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1.2px;
 }

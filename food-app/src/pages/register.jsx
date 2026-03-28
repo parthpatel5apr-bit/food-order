@@ -1,52 +1,62 @@
+//pages/register.jsx
 import React, { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 
-export default function Register({ goToLogin }) {
-  const [form, setForm] = useState({
+export default function Register({ setUser, goToLogin }) {
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
-    role: "user" // Default role
   });
+  const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
+    setLoading(true);
+
     try {
-      // Sending role as part of the body to match your dropdown in image
-      await axios.post("http://localhost:5000/api/auth/register", form);
-      toast.success("Registration successful! Please login.");
-      goToLogin();
+      const res = await axios.post("http://localhost:5000/api/auth/register", formData);
+      const user = res.data?.user;
+
+      if (user) {
+        const fixedUser = { ...user, _id: user.id };
+        localStorage.setItem("user", JSON.stringify(fixedUser));
+        if (setUser) setUser(fixedUser);
+        
+        toast.success("Registration Successful!");
+        setTimeout(() => { window.location.href = "/"; }, 1000);
+      }
     } catch (err) {
-      // Handling the 'User already exists' error shown in your console
-      const errorMsg = err.response?.data?.message || "Registration failed";
-      toast.error(errorMsg);
-      console.error("Registration Error:", err.response?.data);
+      toast.error(err.response?.data?.message || "Registration failed");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="auth-container">
-      <h2>Register</h2>
-      <form onSubmit={handleSubmit}>
-        <input type="text" name="name" placeholder="Name" onChange={handleChange} required />
-        <input type="email" name="email" placeholder="Email" onChange={handleChange} required />
-        <input type="password" name="password" placeholder="Password" onChange={handleChange} required />
-        
-        {/* Role Selector to avoid 400 Bad Request if role is missing */}
-        <select name="role" value={form.role} onChange={handleChange} className="auth-select">
-          <option value="user">User</option>
-          <option value="admin">Admin</option>
-          <option value="delivery">Delivery</option>
-        </select>
-
-        <button type="submit">Register</button>
-      </form>
-      <p>Already have account? <span className="link" onClick={goToLogin}>Login</span></p>
+      <div className="auth-card">
+        <h2>Register</h2>
+        <form onSubmit={handleRegister}>
+          <input 
+            type="text" placeholder="Full Name" required 
+            onChange={(e) => setFormData({...formData, name: e.target.value})} 
+          />
+          <input 
+            type="email" placeholder="Email" required 
+            onChange={(e) => setFormData({...formData, email: e.target.value})} 
+          />
+          <input 
+            type="password" placeholder="Password" required 
+            onChange={(e) => setFormData({...formData, password: e.target.value})} 
+          />
+          <button type="submit" className="auth-btn" disabled={loading}>
+            {loading ? "Creating Account..." : "Register"}
+          </button>
+        </form>
+        <p>Already have an account? <span className="auth-link" onClick={goToLogin}>Login</span></p>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { removeFromCart, clearCart } from "../redux/cartSlice";
 import axios from "axios";
@@ -7,6 +7,8 @@ import Swal from "sweetalert2";
 const CartPage = ({ setTab }) => {
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart.cartItems);
+
+  const [paymentMethod, setPaymentMethod] = useState("");
 
   const IMAGE_BASE_URL = "http://localhost:5000/uploads/";
 
@@ -18,15 +20,17 @@ const CartPage = ({ setTab }) => {
 
   // ✅ PLACE ORDER FUNCTION
   const handleProceedToOrders = async () => {
-    // ❌ EMPTY CART
     if (cartItems.length === 0) {
       return Swal.fire("Empty Cart", "Add food first!", "warning");
     }
 
-    // ✅ CONFIRM ORDER
+    if (!paymentMethod) {
+      return Swal.fire("Select Payment", "Choose payment method!", "warning");
+    }
+
     const result = await Swal.fire({
       title: "Ready to Order?",
-      text: "Confirm your order placement",
+      text: `Pay using ${paymentMethod}`,
       icon: "question",
       showCancelButton: true,
       confirmButtonColor: "#ff4d4d",
@@ -38,11 +42,9 @@ const CartPage = ({ setTab }) => {
     if (!result.isConfirmed) return;
 
     try {
-      // ✅ GET USER
       const storedUser = localStorage.getItem("user");
       const parsedUser = storedUser ? JSON.parse(storedUser) : null;
 
-      // ❌ FORCE LOGIN (IMPORTANT FIX)
       if (!parsedUser?._id) {
         return Swal.fire(
           "Login Required",
@@ -53,22 +55,16 @@ const CartPage = ({ setTab }) => {
 
       const userId = parsedUser._id;
 
-      console.log("Saving order for userId:", userId);
-
-      // ✅ API CALL
       const res = await axios.post(
         "http://localhost:5000/api/orders/create",
         {
           userId,
           items: cartItems,
           totalAmount,
-          paymentMethod: "GPay",
+          paymentMethod, // ✅ dynamic now
         }
       );
 
-      console.log("Order response:", res.data);
-
-      // ✅ SUCCESS ALERT
       await Swal.fire({
         title: "Success!",
         text: "Order placed successfully",
@@ -79,12 +75,9 @@ const CartPage = ({ setTab }) => {
         color: "#fff",
       });
 
-      // ✅ CLEAR CART
       dispatch(clearCart());
 
-      // ✅ REDIRECT TO ORDERS PAGE
       if (setTab) setTab("orders");
-
     } catch (err) {
       console.error("Order Failed:", err);
 
@@ -111,12 +104,11 @@ const CartPage = ({ setTab }) => {
         Your Cart
       </h1>
 
-      {/* ❌ EMPTY CART UI */}
       {cartItems.length === 0 ? (
         <p style={{ textAlign: "center" }}>Your cart is empty</p>
       ) : (
         <>
-          {/* 🧾 CART ITEMS */}
+          {/* CART ITEMS */}
           {cartItems.map((item) => (
             <div
               key={item._id}
@@ -131,13 +123,7 @@ const CartPage = ({ setTab }) => {
                 border: "1px solid #222",
               }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  gap: "20px",
-                  alignItems: "center",
-                }}
-              >
+              <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
                 <img
                   src={`${IMAGE_BASE_URL}${item.image}`}
                   alt={item.name}
@@ -153,7 +139,6 @@ const CartPage = ({ setTab }) => {
                 </div>
               </div>
 
-              {/* REMOVE BUTTON */}
               <button
                 onClick={() => dispatch(removeFromCart(item._id))}
                 style={{
@@ -170,7 +155,44 @@ const CartPage = ({ setTab }) => {
             </div>
           ))}
 
-          {/* 💰 TOTAL SECTION */}
+          {/* PAYMENT OPTIONS */}
+          <div
+            style={{
+              marginTop: "30px",
+              background: "#111",
+              padding: "20px",
+              borderRadius: "15px",
+            }}
+          >
+            <h3 style={{ marginBottom: "15px" }}>Select Payment Method</h3>
+
+            <div style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
+              {["GPay", "PhonePe", "Card", "Cash on Delivery"].map((method) => (
+                <div
+                  key={method}
+                  onClick={() => setPaymentMethod(method)}
+                  style={{
+                    padding: "12px 20px",
+                    borderRadius: "10px",
+                    cursor: "pointer",
+                    border:
+                      paymentMethod === method
+                        ? "2px solid #ff4d4d"
+                        : "1px solid #444",
+                    background:
+                      paymentMethod === method ? "#1a1a1a" : "#000",
+                    color:
+                      paymentMethod === method ? "#ff4d4d" : "#ccc",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {method}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* TOTAL SECTION */}
           <div
             style={{
               textAlign: "center",
@@ -182,24 +204,22 @@ const CartPage = ({ setTab }) => {
           >
             <h2>
               Grand Total:{" "}
-              <span style={{ color: "#ff4d4d" }}>
-                ₹{totalAmount}
-              </span>
+              <span style={{ color: "#ff4d4d" }}>₹{totalAmount}</span>
             </h2>
 
-            {/* 🚀 ORDER BUTTON */}
             <button
               onClick={handleProceedToOrders}
+              disabled={!paymentMethod}
               style={{
                 width: "100%",
                 padding: "18px",
-                background: "#ff4d4d",
+                background: paymentMethod ? "#ff4d4d" : "#555",
                 color: "white",
                 border: "none",
                 borderRadius: "12px",
                 fontSize: "1.2rem",
                 fontWeight: "bold",
-                cursor: "pointer",
+                cursor: paymentMethod ? "pointer" : "not-allowed",
                 marginTop: "15px",
               }}
             >

@@ -1,4 +1,4 @@
-//server.js
+// server.js
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -13,6 +13,7 @@ import authRoutes from "./routes/auth.js";
 import adminRoutes from "./routes/admin.js";
 import cartRoutes from "./routes/cart.js";
 import orderRoutes from "./routes/order.js";
+import userRoutes from "./routes/user.js"; // ✅ NEW IMPORT
 
 dotenv.config();
 const app = express();
@@ -30,6 +31,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/users", userRoutes); // ✅ FIXES THE 404 ERROR
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)

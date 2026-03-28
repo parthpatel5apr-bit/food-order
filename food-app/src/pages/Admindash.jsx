@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import "./admindash.css";
 import AdminMenu from "../components/AdminMenu";
 import ManageOrders from "./ManageOrders";
+import Reports from "./Reports";
+import Users from "./Users"; // ✅ Added import for Users component
 import { toast } from "react-toastify";
 
 import {
@@ -25,11 +27,10 @@ const Admindash = ({ setUser, setTab }) => {
     totalMenuItems: 34
   });
 
-  // Secure Logout Function
   const handleLogout = () => {
-    localStorage.removeItem("user"); // Clear user from local storage
-    setUser(null);                   // Reset user state to null
-    setTab("login");                 // Redirect back to login screen
+    localStorage.removeItem("user");
+    setUser(null);
+    setTab("login");
     toast.info("Admin logged out successfully");
   };
 
@@ -76,6 +77,10 @@ const Admindash = ({ setUser, setTab }) => {
         return <AdminMenu activeSidebarTab={activeTab} />;
       case "manage-orders":
         return <ManageOrders />;
+      case "reports":
+        return <Reports />;
+      case "users": // ✅ Added case to render the Users component
+        return <Users />;
       default:
         return (
           <div className="modern-glass-card full-width">
@@ -110,7 +115,6 @@ const Admindash = ({ setUser, setTab }) => {
             ))}
           </ul>
         </nav>
-        {/* LOGOUT BUTTON LINKED TO handleLogout */}
         <button className="modern-logout" onClick={handleLogout}>
           <FaSignOutAlt /> Logout Admin
         </button>

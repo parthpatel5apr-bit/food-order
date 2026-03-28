@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+.users-container {
+  padding: 10px;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.users-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: linear-gradient(to right, #ff4d4d, #f9cb28);
+  -webkit-background-clip: text;
+  background-clip: text; /* ✅ Compatibility fix for your CSS error */
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
+}
+
+.users-list-section {
+  background: #1a1c1e;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.users-table th {
+  padding: 15px;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #333;
+}
+
+.users-table td {
+  padding: 18px 15px;
+  border-bottom: 1px solid #25282b;
+  font-size: 0.95rem;
+}
+
+.user-id-tag { color: #ff4d4d; font-weight: 600; }
+.user-email { color: #aaaaaa; }
+
+.loading-users {
+  text-align: center;
+  padding: 40px;
+  color: #ff4d4d;
+  letter-spacing: 1px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
